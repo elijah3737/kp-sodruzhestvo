@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КП — Нефтебаза Содружество</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F8FAFC;
+            color: #1E293B;
+            line-height: 1.6;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #0F2F5B 0%, #1a4a8a 100%);
+            color: white;
+            padding: 90px 60px 80px;
+        }
+
+        .hero-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .hero .label {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #93C5FD;
+            margin-bottom: 24px;
+            border: 1px solid rgba(147, 197, 253, 0.3);
+            padding: 6px 14px;
+            border-radius: 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.15;
+            max-width: 750px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #F59E0B;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #CBD5E1;
+            max-width: 620px;
+            line-height: 1.7;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 40px;
+            margin-top: 50px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .hero-meta-item .value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #F59E0B;
+        }
+
+        .hero-meta-item .desc {
+            font-size: 13px;
+            color: #94A3B8;
+            margin-top: 2px;
+        }
+
+        /* SECTIONS */
+        .section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 70px 40px;
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #1D4ED8;
+            margin-bottom: 10px;
+        }
+
+        .section h2 {
+            font-size: 34px;
+            font-weight: 700;
+            margin-bottom: 44px;
+            color: #0F172A;
+        }
+
+        /* STATE GRID */
+        .state-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .state-card {
+            background: white;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 28px;
+            transition: box-shadow 0.2s;
+        }
+
+        .state-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+
+        .state-card .icon {
+            font-size: 26px;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .state-card h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #0F172A;
+        }
+
+        .state-card p {
+            font-size: 13.5px;
+            color: #64748B;
+            line-height: 1.65;
+        }
+
+        /* MARKET CONTEXT */
+        .context-wrap {
+            background: #0F2F5B;
+            padding: 1px 0;
+        }
+
+        .context-block {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 70px 40px;
+        }
+
+        .context-block .section-label {
+            color: #93C5FD;
+        }
+
+        .context-block h2 {
+            color: white;
+            font-size: 34px;
+            font-weight: 700;
+            margin-bottom: 44px;
+        }
+
+        .context-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .context-item {
+            border-left: 3px solid rgba(245, 158, 11, 0.5);
+            padding-left: 20px;
+        }
+
+        .context-item h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #F59E0B;
+            margin-bottom: 10px;
+        }
+
+        .context-item p {
+            font-size: 14px;
+            color: #CBD5E1;
+            line-height: 1.75;
+        }
+
+        /* BLOCKS */
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .block-card {
+            background: white;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 34px;
+            position: relative;
+            overflow: hidden;
+            transition: box-shadow 0.2s;
+        }
+
+        .block-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+
+        .block-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+        }
+
+        .block-card.blue::before { background: linear-gradient(90deg, #1D4ED8, #3B82F6); }
+        .block-card.amber::before { background: linear-gradient(90deg, #D97706, #F59E0B); }
+        .block-card.green::before { background: linear-gradient(90deg, #059669, #10B981); }
+        .block-card.purple::before { background: linear-gradient(90deg, #7C3AED, #A78BFA); }
+
+        .block-number {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .block-card.blue .block-number { color: #1D4ED8; }
+        .block-card.amber .block-number { color: #D97706; }
+        .block-card.green .block-number { color: #059669; }
+        .block-card.purple .block-number { color: #7C3AED; }
+
+        .block-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: #0F172A;
+        }
+
+        .block-subtitle {
+            font-size: 13.5px;
+            color: #64748B;
+            margin-bottom: 22px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #F1F5F9;
+        }
+
+        .block-features {
+            list-style: none;
+            margin-bottom: 24px;
+        }
+
+        .block-features li {
+            font-size: 13.5px;
+            color: #374151;
+            padding: 7px 0;
+            border-bottom: 1px solid #F8FAFC;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .block-features li::before {
+            content: '→';
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .block-card.blue .block-features li::before { color: #1D4ED8; }
+        .block-card.amber .block-features li::before { color: #D97706; }
+        .block-card.green .block-features li::before { color: #059669; }
+        .block-card.purple .block-features li::before { color: #7C3AED; }
+
+        .block-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 18px;
+            border-top: 1px solid #E2E8F0;
+        }
+
+        .block-price {
+            font-size: 26px;
+            font-weight: 800;
+            color: #0F172A;
+        }
+
+        .block-price span {
+            font-size: 12px;
+            font-weight: 500;
+            color: #94A3B8;
+            margin-left: 4px;
+        }
+
+        .block-duration {
+            font-size: 12px;
+            font-weight: 500;
+            color: #64748B;
+            background: #F1F5F9;
+            padding: 6px 14px;
+            border-radius: 20px;
+        }
+
+        /* ECONOMICS */
+        .economics-wrap {
+            background: #F1F5F9;
+        }
+
+        .total-card {
+            background: white;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 32px 40px;
+            margin-bottom: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .total-label {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0F172A;
+        }
+
+        .total-sublabel {
+            font-size: 13px;
+            color: #64748B;
+            margin-top: 5px;
+        }
+
+        .total-price {
+            font-size: 40px;
+            font-weight: 800;
+            color: #0F2F5B;
+        }
+
+        .total-price span {
+            font-size: 16px;
+            font-weight: 400;
+            color: #94A3B8;
+            margin-left: 6px;
+        }
+
+        .opex-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .opex-card {
+            background: white;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 26px;
+        }
+
+        .opex-card h4 {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0F172A;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #F1F5F9;
+        }
+
+        .opex-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 0;
+            border-bottom: 1px solid #F8FAFC;
+            font-size: 13px;
+        }
+
+        .opex-row:last-child { border-bottom: none; }
+        .opex-row .label { color: #64748B; }
+        .opex-row .value { font-weight: 700; color: #1E293B; }
+
+        /* CHART SECTION */
+        .chart-container {
+            background: white;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 44px;
+        }
+
+        .chart-header {
+            margin-bottom: 36px;
+        }
+
+        .chart-header h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0F172A;
+            margin-bottom: 6px;
+        }
+
+        .chart-header p {
+            font-size: 14px;
+            color: #64748B;
+        }
+
+        .chart-milestones {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 36px;
+        }
+
+        .milestone {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 20px 24px;
+        }
+
+        .milestone .month {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #94A3B8;
+            margin-bottom: 8px;
+        }
+
+        .milestone .leads {
+            font-size: 40px;
+            font-weight: 800;
+            color: #0F2F5B;
+            line-height: 1;
+        }
+
+        .milestone .leads-label {
+            font-size: 12px;
+            color: #94A3B8;
+            margin-bottom: 8px;
+        }
+
+        .milestone .desc {
+            font-size: 12.5px;
+            color: #64748B;
+            line-height: 1.6;
+            border-top: 1px solid #E2E8F0;
+            padding-top: 10px;
+            margin-top: 6px;
+        }
+
+        /* COMPARISON */
+        .comparison-wrap {
+            background: #F8FAFC;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .comp-card {
+            background: white;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 32px;
+        }
+
+        .comp-card.highlight {
+            background: #0F2F5B;
+            border-color: #0F2F5B;
+        }
+
+        .comp-card h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #0F172A;
+        }
+
+        .comp-card.highlight h4 { color: #93C5FD; }
+
+        .comp-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #F1F5F9;
+            font-size: 13.5px;
+        }
+
+        .comp-card.highlight .comp-row { border-bottom-color: rgba(255,255,255,0.08); }
+
+        .comp-row:last-child { border-bottom: none; }
+        .comp-row .key { color: #64748B; }
+        .comp-card.highlight .comp-row .key { color: #94A3B8; }
+        .comp-row .val { font-weight: 600; color: #1E293B; }
+        .comp-card.highlight .comp-row .val { color: white; }
+        .comp-row .val.good { color: #059669; }
+        .comp-card.highlight .comp-row .val.good { color: #34D399; }
+
+        /* FOOTER */
+        .page-footer {
+            background: #0F2F5B;
+            color: #94A3B8;
+            text-align: center;
+            padding: 48px 40px;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .page-footer strong {
+            color: white;
+            font-size: 16px;
+        }
+
+        .page-footer .tagline {
+            margin-top: 14px;
+            font-size: 13px;
+            color: #64748B;
+        }
+
+        /* DIVIDER */
+        .divider {
+            height: 1px;
+            background: #E2E8F0;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero { padding: 50px 24px; }
+            .hero h1 { font-size: 28px; }
+            .hero-meta { flex-wrap: wrap; gap: 20px; }
+            .section { padding: 40px 20px; }
+            .context-block { padding: 40px 20px; }
+            .state-grid, .blocks-grid, .opex-grid, .chart-milestones, .comparison-grid, .context-grid { grid-template-columns: 1fr; }
+            .total-card { flex-direction: column; gap: 16px; text-align: center; }
+            .total-price { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-inner">
+        <div class="label">Коммерческое предложение · 2026</div>
+        <h1>Цифровой рост B2B-продаж<br>для <span>Нефтебазы Содружество</span></h1>
+        <p>Четыре независимых инструмента: от SEO-присутствия до автоматических исходящих коммуникаций. Каждый блок работает самостоятельно и усиливает остальные.</p>
+    </div>
+</div>
+
+<!-- CURRENT STATE -->
+<div class="section">
+    <div class="section-label">Точка отсчёта</div>
+    <h2>Где компания сейчас</h2>
+    <div class="state-grid">
+        <div class="state-card">
+            <span class="icon">⚡</span>
+            <h3>Сильная операционная база</h3>
+            <p>Собственные бензовозы, 2 АЗС, 10+ лет на рынке Северо-Запада. Bitrix24, 1С, действующая клиентская база.</p>
+        </div>
+        <div class="state-card">
+            <span class="icon">📥</span>
+            <h3>Продажи только входящие</h3>
+            <p>2 менеджера обрабатывают входящие заявки. Системного исходящего потока нет. 200+ забытых клиентов в базе.</p>
+        </div>
+        <div class="state-card">
+            <span class="icon">🔍</span>
+            <h3>Нет цифровой видимости</h3>
+            <p>Два сайта — оба не доработаны. Авито без системы. SEO не ведётся. AI-поисковики компанию не видят.</p>
+        </div>
+        <div class="state-card">
+            <span class="icon">🎯</span>
+            <h3>Задача: формализация и масштаб</h3>
+            <p>Автоматизация, оптимизация, формализация — три цели перехода от «управляемого хаоса» к системному бизнесу.</p>
+        </div>
+<div class="state-card">
+            <span class="icon">🏁</span>
+            <h3>Рынок ещё не оцифрован</h3>
+            <p>Конкуренты не строят digital-системы, не работают с контентом, не используют AI. Окно для захвата позиций открыто.</p>
+        </div>
+    </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- MARKET CONTEXT -->
+<div class="context-wrap">
+    <div class="context-block">
+        <div class="section-label">Контекст рынка · 2026</div>
+        <h2>Почему действовать сейчас</h2>
+        <div class="context-grid">
+            <div class="context-item">
+                <h4>Конкуренты не цифровизированы</h4>
+                <p>Топливный рынок Северо-Запада работает по-старому: звонки, ручные переговоры, Авито без системы. Первый, кто строит digital-инфраструктуру, получает конкурентное преимущество на 2–3 года вперёд.</p>
+            </div>
+            <div class="context-item">
+                <h4>AI-поиск меняет правила</h4>
+                <p>Яндекс.Алиса, Perplexity, Google AI уже дают 15–20% поискового трафика. К концу 2026 прогноз — 30–40%. Кто публикует экспертный контент сейчас, тот будет в рекомендациях AI завтра.</p>
+            </div>
+            <div class="context-item">
+                <h4>Строительный сезон и логистика</h4>
+                <p>Скоростные трассы, стройки, сельхозсезон — спрос на топливо растёт. Прямой исходящий выход на закупщиков в момент пиковой потребности — это прямые сделки.</p>
+            </div>
+            <div class="context-item">
+                <h4>Нестабильность — в пользу системных</h4>
+                <p>Биржевые колебания выдавливают мелких игроков с рынка. Компании с выстроенной системой продаж забирают освободившуюся клиентскую базу. Момент для роста.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 4 BLOCKS -->
+<div class="section">
+    <div class="section-label">Предложение</div>
+    <h2>Четыре независимых инструмента</h2>
+    <div class="blocks-grid">
+
+        <div class="block-card blue">
+            <div class="block-number">Блок 01</div>
+            <h3>Сайт под SEO + GEO</h3>
+            <div class="block-subtitle">Сайт как инструмент лидогенерации, а не просто визитка</div>
+            <ul class="block-features">
+                <li>Полная переработка нефтебаза53.ру под B2B-задачи</li>
+                <li>Отраслевые лендинги под 7 сегментов клиентов</li>
+                <li>100 SEO-статей под ключевые запросы региона</li>
+                <li>Оптимизация под AI-поиск: Алиса, Perplexity, DeepSeek</li>
+                <li>Формы захвата, кейсы, интеграция с контактами</li>
+                <li>Адаптив под мобильные устройства</li>
+            </ul>
+            <div class="block-footer">
+                <div class="block-price">130 000 ₽ <span>разово</span></div>
+                <div class="block-duration">4–6 недель</div>
+            </div>
+        </div>
+
+        <div class="block-card amber">
+            <div class="block-number">Блок 02</div>
+            <h3>Контент-завод</h3>
+            <div class="block-subtitle">Один материал — пять платформ автоматически</div>
+            <ul class="block-features">
+                <li>AI-генерация статей на основе интервью с командой</li>
+                <li>Автоматическая публикация на сайт</li>
+                <li>Расшивка в Яндекс.Дзен, ВКонтакте, Telegram, Max</li>
+                <li>Обучение вашего сотрудника управлению системой</li>
+                <li>После запуска — только оплата токенов по факту</li>
+                <li>Поддержка и доработки — по запросу</li>
+            </ul>
+            <div class="block-footer">
+                <div class="block-price">35 000 ₽ <span>разово</span></div>
+                <div class="block-duration">с 3-й недели</div>
+            </div>
+        </div>
+
+        <div class="block-card green">
+            <div class="block-number">Блок 03</div>
+            <h3>Платформа голосовых звонков</h3>
+            <div class="block-subtitle">Исходящие обзвоны без найма операторов</div>
+            <ul class="block-features">
+                <li>Настройка AI-агента под 7 отраслевых сценариев</li>
+                <li>Скрипты: обход секретаря, выход на ЛПР, квалификация</li>
+                <li>Самообучение по отказам, автоматическая корректировка</li>
+                <li>Саммари каждого диалога передаётся менеджеру</li>
+                <li>Подключаете свою IP-телефонию и токены самостоятельно</li>
+                <li>Стоимость одного звонка: ~15–25 ₽</li>
+            </ul>
+            <div class="block-footer">
+                <div class="block-price">60 000 ₽ <span>разово</span></div>
+                <div class="block-duration">3–4 недели</div>
+            </div>
+        </div>
+
+        <div class="block-card purple">
+            <div class="block-number">Блок 04</div>
+            <h3>Email-платформа исходящих</h3>
+            <div class="block-subtitle">Системный outreach по отраслям и действующей базе</div>
+            <ul class="block-features">
+                <li>Парсинг компаний по ОКВЭД — регион и Северо-Запад</li>
+                <li>7 отраслевых цепочек писем под сегменты клиентов</li>
+                <li>Персонализация под компанию по открытым источникам</li>
+                <li>Реактивация 200 забытых клиентов — отдельная цепочка</li>
+                <li>Контентная подача, а не «купите у нас»</li>
+                <li>5–10 тыс. писем/неделю, от 1 до 10 коп/письмо</li>
+            </ul>
+            <div class="block-footer">
+                <div class="block-price">35 000 ₽ <span>разово</span></div>
+                <div class="block-duration">2–3 недели</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ECONOMICS -->
+<div class="economics-wrap">
+    <div class="section">
+        <div class="section-label">Экономика</div>
+        <h2>Стоимость запуска и операционные расходы</h2>
+
+        <div class="total-card">
+            <div>
+                <div class="total-label">Разовая стоимость — все 4 блока</div>
+                <div class="total-sublabel">Фиксированная цена · Каждый блок можно заказать отдельно</div>
+            </div>
+            <div class="total-price">260 000 ₽ <span>фикс</span></div>
+        </div>
+
+        <div class="opex-grid">
+            <div class="opex-card">
+                <h4>Блок 02 · Контент-завод</h4>
+                <div class="opex-row">
+                    <span class="label">Токены AI (генерация)</span>
+                    <span class="value">по факту использования</span>
+                </div>
+                <div class="opex-row">
+                    <span class="label">Поддержка и доработки</span>
+                    <span class="value">по запросу</span>
+                </div>
+            </div>
+            <div class="opex-card">
+                <h4>Блок 03 · Голосовой робот</h4>
+                <div class="opex-row">
+                    <span class="label">Старт — 10 зв/день</span>
+                    <span class="value">~4 400 ₽/мес</span>
+                </div>
+                <div class="opex-row">
+                    <span class="label">Норма — 100 зв/день</span>
+                    <span class="value">~44 000 ₽/мес</span>
+                </div>
+            </div>
+            <div class="opex-card">
+                <h4>Блок 04 · Email-платформа</h4>
+                <div class="opex-row">
+                    <span class="label">5 000 писем / неделя</span>
+                    <span class="value">~2 000 ₽/мес</span>
+                </div>
+                <div class="opex-row">
+                    <span class="label">10 000 писем / неделя</span>
+                    <span class="value">~4 000 ₽/мес</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CHART -->
+<div class="section">
+    <div class="section-label">Прогноз роста</div>
+    <h2>Динамика новых B2B-лидов: 12 месяцев</h2>
+    <div class="chart-container">
+        <div class="chart-header">
+            <h3>Количество новых лидов в месяц</h3>
+            <p>Совокупный прогноз по трём каналам при стандартном режиме работы (100 звонков/день, 10 000 писем/неделю, SEO-индексация)</p>
+        </div>
+        <canvas id="leadsChart" height="110"></canvas>
+        <div class="chart-milestones">
+            <div class="milestone">
+                <div class="month">3 месяца</div>
+                <div class="leads">~38</div>
+                <div class="leads-label">лидов в месяц</div>
+                <div class="desc">SEO начинает давать трафик. Голосовые скрипты отточены по первым 500 звонкам. Email-цепочки в работе.</div>
+            </div>
+            <div class="milestone">
+                <div class="month">6 месяцев</div>
+                <div class="leads">~97</div>
+                <div class="leads-label">лидов в месяц</div>
+                <div class="desc">Все три канала на рабочей мощности. Органика с сайта стабилизировалась. База прогрета серией касаний.</div>
+            </div>
+            <div class="milestone">
+                <div class="month">12 месяцев</div>
+                <div class="leads">~158</div>
+                <div class="leads-label">лидов в месяц</div>
+                <div class="desc">Система устойчива и самообучается. AI-поисковики регулярно рекомендуют компанию по отраслевым запросам.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- COMPARISON -->
+<div class="comparison-wrap">
+    <div class="section">
+        <div class="section-label">Сравнение</div>
+        <h2>AI-система vs. Классический отдел продаж</h2>
+        <div class="comparison-grid">
+            <div class="comp-card">
+                <h4>Классический менеджер по холодным звонкам</h4>
+                <div class="comp-row"><span class="key">Зарплата + налоги</span><span class="val">80 000–100 000 ₽/мес</span></div>
+                <div class="comp-row"><span class="key">Звонков в день</span><span class="val">30–50</span></div>
+                <div class="comp-row"><span class="key">Масштабирование</span><span class="val">+1 чел. = +80 000 ₽/мес</span></div>
+                <div class="comp-row"><span class="key">Работа в выходные</span><span class="val">Нет</span></div>
+                <div class="comp-row"><span class="key">Саммари диалога</span><span class="val">Вручную, не всегда</span></div>
+                <div class="comp-row"><span class="key">Самообучение по отказам</span><span class="val">Долго, субъективно</span></div>
+            </div>
+            <div class="comp-card highlight">
+                <h4>AI-платформа (Блоки 03 + 04)</h4>
+                <div class="comp-row"><span class="key">Стоимость запуска</span><span class="val good">95 000 ₽ разово</span></div>
+                <div class="comp-row"><span class="key">Звонков в день</span><span class="val good">10–100 и более</span></div>
+                <div class="comp-row"><span class="key">Масштабирование</span><span class="val good">Без найма, за часы</span></div>
+                <div class="comp-row"><span class="key">Работа в выходные</span><span class="val good">Да, круглосуточно</span></div>
+                <div class="comp-row"><span class="key">Саммари диалога</span><span class="val good">Автоматически</span></div>
+                <div class="comp-row"><span class="key">Самообучение по отказам</span><span class="val good">Встроено в систему</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="page-footer">
+    <strong>Нефтебаза Содружество</strong>
+    <p style="margin-top: 10px; color: #64748B;">Стратегия цифрового роста B2B-продаж · 2026</p>
+    <p class="tagline">Каждый блок передаётся под управление вашей команде.<br>Вы остаётесь независимы от подрядчика.</p>
+</div>
+
+<script>
+    const ctx = document.getElementById('leadsChart').getContext('2d');
+
+    const months = ['Мес 1','Мес 2','Мес 3','Мес 4','Мес 5','Мес 6','Мес 7','Мес 8','Мес 9','Мес 10','Мес 11','Мес 12'];
+    const seoData    = [0, 2, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50];
+    const voiceData  = [0, 5, 15, 25, 30, 35, 38, 40, 42, 44, 45, 46];
+    const emailData  = [0, 8, 18, 28, 35, 42, 48, 52, 55, 58, 60, 62];
+    const totalData  = seoData.map((v, i) => v + voiceData[i] + emailData[i]);
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: months,
+            datasets: [
+                {
+                    label: 'Итого лидов',
+                    data: totalData,
+                    borderColor: '#0F2F5B',
+                    backgroundColor: 'rgba(15,47,91,0.07)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 5,
+                    pointBackgroundColor: '#0F2F5B',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2
+                },
+                {
+                    label: 'SEO + Контент',
+                    data: seoData,
+                    borderColor: '#1D4ED8',
+                    backgroundColor: 'transparent',
+                    borderWidth: 2,
+                    fill: false,
+                    tension: 0.4,
+                    borderDash: [6, 4],
+                    pointRadius: 3,
+                    pointBackgroundColor: '#1D4ED8'
+                },
+                {
+                    label: 'Голосовые звонки',
+                    data: voiceData,
+                    borderColor: '#059669',
+                    backgroundColor: 'transparent',
+                    borderWidth: 2,
+                    fill: false,
+                    tension: 0.4,
+                    borderDash: [6, 4],
+                    pointRadius: 3,
+                    pointBackgroundColor: '#059669'
+                },
+                {
+                    label: 'Email-рассылки',
+                    data: emailData,
+                    borderColor: '#7C3AED',
+                    backgroundColor: 'transparent',
+                    borderWidth: 2,
+                    fill: false,
+                    tension: 0.4,
+                    borderDash: [6, 4],
+                    pointRadius: 3,
+                    pointBackgroundColor: '#7C3AED'
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+                legend: {
+                    position: 'top',
+                    labels: {
+                        font: { family: 'Inter', size: 13 },
+                        padding: 24,
+                        usePointStyle: true,
+                        pointStyleWidth: 12
+                    }
+                },
+                tooltip: {
+                    backgroundColor: '#0F172A',
+                    titleFont: { family: 'Inter', weight: '600', size: 13 },
+                    bodyFont: { family: 'Inter', size: 12 },
+                    padding: 14,
+                    cornerRadius: 8,
+                    callbacks: {
+                        label: ctx => ` ${ctx.dataset.label}: ${ctx.raw} лидов`
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    grid: { color: '#F1F5F9' },
+                    ticks: { font: { family: 'Inter', size: 12 }, color: '#94A3B8' }
+                },
+                y: {
+                    grid: { color: '#F1F5F9' },
+                    ticks: { font: { family: 'Inter', size: 12 }, color: '#94A3B8' },
+                    title: {
+                        display: true,
+                        text: 'Лидов в месяц',
+                        font: { family: 'Inter', size: 12 },
+                        color: '#94A3B8',
+                        padding: { bottom: 10 }
+                    },
+                    beginAtZero: true,
+                    suggestedMax: 180
+                }
+            }
+        }
+    });
+</script>
+</body>
+</html>
